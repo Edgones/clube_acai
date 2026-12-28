@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Clube do Açaí — Cardápio</title>
+  <style>
+    :root {
+      --bg: #f6f2fa;
+      --card: #ffffff;
+      --primary: #5b189a;
+      --primary-dark: #431073;
+      --accent: #16a34a;
+      --gold: #d97706;
+      --gold-bg: #fffbeb;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --text: #1f1629;
+      --muted: #6b5f78;
+      --border: #e5dcf0;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 108px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 18px 16px 16px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      font-size: 0.82rem;
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 1px 4px rgba(31, 22, 41, 0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #f0e6fa;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .badge-gold {
+      background: #fef3c7;
+      color: var(--gold);
+    }
+
+    .combo-card {
+      background: linear-gradient(135deg, var(--gold-bg), #ffffff);
+      border: 1.5px solid #fcd34d;
+    }
+
+    .combo-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.12s ease;
+    }
+
+    .combo-btn:active {
+      transform: scale(0.98);
+    }
+
+    .combo-desc {
+      margin: 8px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn small {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: #f3eafc;
+      color: var(--primary-dark);
+    }
+
+    .option-btn.selected small {
+      color: var(--primary);
+    }
+
+    .sub-label {
+      margin: 12px 0 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .sub-label:first-of-type {
+      margin-top: 0;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.selected {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .chip:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .alert {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      line-height: 1.35;
+    }
+
+    .banner-closed {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.94rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      padding: 4px 0;
+      color: var(--muted);
+    }
+
+    .summary-row.total {
+      border-top: 1px dashed var(--border);
+      margin-top: 6px;
+      padding-top: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .footer-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+      z-index: 20;
+    }
+
+    .footer-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-price {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .footer-price span {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .footer-price strong {
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+    }
+
+    .cta-btn {
+      flex: 1;
+      min-height: 48px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
+    }
+
+    .cta-btn:active {
+      transform: scale(0.98);
+    }
+
+    .cta-btn:disabled {
+      background: #9ca3af;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Clube do Açaí</h1>
+    <p>Pote retornável BPA-Free • Envio direto no WhatsApp</p>
+  </header>
+
+  <main>
+    <div id="bannerClosed" class="banner-closed">
+      Produção pausada no momento. Novos pedidos abrem em breve!
+    </div>
+
+    <section class="card combo-card" id="comboSection">
+      <h2>
+        <span>Mais Pedido da Semana</span>
+        <span class="badge badge-gold">1 clique</span>
+      </h2>
+      <button type="button" class="combo-btn" id="btnCombo">
+        <span id="comboTitulo">Combo Energia</span>
+        <span id="comboPreco">R$ 22,50</span>
+      </button>
+      <p class="combo-desc" id="comboDesc"></p>
+    </section>
+
+    <section class="card">
+      <h2>1. Escolha o tamanho <span class="badge">Obrigatório</span></h2>
+      <div class="grid-2" id="tamanhosContainer"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Acompanhamentos base <span class="badge" id="basesBadge">0 / 2 grátis</span></h2>
+      <div class="chip-list" id="basesContainer"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. Extras (opcional) <span class="badge">A partir de R$ 3,50</span></h2>
+      <div class="sub-label" id="labelPadrao">Padrão (+R$ 3,50 cada)</div>
+      <div class="chip-list" id="extrasPadraoContainer"></div>
+
+      <div class="sub-label" id="labelPremium">Premium (+R$ 4,50 cada)</div>
+      <div class="chip-list" id="extrasPremiumContainer"></div>
+    </section>
+
+    <section class="card" id="emporioSection">
+      <h2>4. Empório rápido <span class="badge">Pronto pra levar</span></h2>
+      <div class="chip-list" id="emporioContainer"></div>
+    </section>
+
+    <section class="card">
+      <h2>5. Pote retornável</h2>
+      <div class="grid-2">
+        <button type="button" class="option-btn" id="btnTemPote">
+          Tenho pote para troca
+          <small>Devolvo enxaguado • R$ 0,00</small>
+        </button>
+        <button type="button" class="option-btn" id="btnSemPote">
+          1º pedido / sem pote
+          <small>Caução reembolsável • +R$ 5,00</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>6. Seu nome e entrega</h2>
+      <label class="field-label" for="inputNome">Nome / Apelido (só para identificar o pote)</label>
+      <input type="text" id="inputNome" maxlength="40" placeholder="Ex.: João (Manutenção)" autocomplete="off" />
+
+      <div style="height: 10px;"></div>
+
+      <label class="field-label" for="inputObs">Observação (opcional)</label>
+      <textarea id="inputObs" rows="2" maxlength="140" placeholder="Ex.: Sem amendoim, comer no intervalo das 20h"></textarea>
+    </section>
+
+    <section class="card">
+      <h2>Resumo do pedido</h2>
+      <div id="summaryContainer"></div>
+    </section>
+
+    <div class="alert">
+      <strong>Alérgenos:</strong> granola, paçoca, leite em pó e amendoim podem conter glúten, lactose ou oleaginosas.
+      Se tiver restrição grave, avise nas observações.<br />
+      <strong>Pote retornável:</strong> devolva apenas enxaguado com água. A caução de R$ 5,00 é reembolsada se você sair do Clube e devolver o pote intacto.
+    </div>
+  </main>
+
+  <div class="footer-bar">
+    <div class="footer-inner">
+      <div class="footer-price">
+        <span>Total estimado</span>
+        <strong id="footerTotal">R$ 0,00</strong>
+      </div>
+      <button type="button" class="cta-btn" id="btnEnviar">Enviar Pedido no WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      lojaAberta: true,
+      mostrarCombo: true,
+      mostrarEmporio: true,
+      whatsapp: "5515999999999",
+      limiteBasesGratis: 2,
+      caucaoCentavos: 500,
+      tamanhos: [
+        { id: "300ml", label: "300ml (240g)", precoCentavos: 1800, desc: "Tamanho padrão" },
+        { id: "500ml", label: "500ml (400g)", precoCentavos: 2700, desc: "Mais vantagem" }
+      ],
+      bases: [
+        "Granola",
+        "Paçoca",
+        "Leite em pó",
+        "Amendoim",
+        "Leite condensado"
+      ],
+      extrasPadrao: [
+        { nome: "Banana", precoCentavos: 350 },
+        { nome: "Granola extra", precoCentavos: 350 },
+        { nome: "Paçoca extra", precoCentavos: 350 }
+      ],
+      extrasPremium: [
+        { nome: "Creme de avelã", precoCentavos: 450 },
+        { nome: "Morango", precoCentavos: 450 },
+        { nome: "Leite em pó extra", precoCentavos: 450 }
+      ],
+      emporio: [
+        { nome: "Mix castanhas 50g", precoCentavos: 700 },
+        { nome: "Barrinha proteica", precoCentavos: 700 },
+        { nome: "Brownie embalado", precoCentavos: 600 }
+      ],
+      comboDestaque: {
+        titulo: "Aplicar Combo Energia (300ml)",
+        descricao: "300ml + Granola + Paçoca + Creme de avelã (montado em 1 clique)",
+        tamanhoId: "300ml",
+        bases: ["Granola", "Paçoca"],
+        extras: ["Creme de avelã"]
+      }
+    };
+
+    const state = {
+      tamanhoId: "300ml",
+      basesSelecionadas: [],
+      extrasSelecionados: [],
+      emporioSelecionados: [],
+      temPote: true,
+      nome: "",
+      obs: ""
+    };
+
+    const TODOS_EXTRAS = [...CONFIG.extrasPadrao, ...CONFIG.extrasPremium];
+
+    function formatarMoeda(centavos) {
+      return "R$ " + (centavos / 100).toFixed(2).replace(".", ",");
+    }
+
+    function precoDoExtra(nome) {
+      const item = TODOS_EXTRAS.find((e) => e.nome === nome);
+      return item ? item.precoCentavos : 0;
+    }
+
+    function precoDoEmporio(nome) {
+      const item = CONFIG.emporio.find((i) => i.nome === nome);
+      return item ? item.precoCentavos : 0;
+    }
+
+    function calcularComboPreco(combo) {
+      const tam = CONFIG.tamanhos.find((t) => t.id === combo.tamanhoId) || CONFIG.tamanhos[0];
+      const extrasTotal = combo.extras.reduce((acc, nome) => acc + precoDoExtra(nome), 0);
+      return tam.precoCentavos + extrasTotal;
+    }
+
+    function calcularPedido() {
+      const tam = CONFIG.tamanhos.find((t) => t.id === state.tamanhoId) || CONFIG.tamanhos[0];
+      const valorExtras = state.extrasSelecionados.reduce((acc, nome) => acc + precoDoExtra(nome), 0);
+      const valorEmporio = state.emporioSelecionados.reduce((acc, nome) => acc + precoDoEmporio(nome), 0);
+      const valorCaucao = state.temPote ? 0 : CONFIG.caucaoCentavos;
+      const total = tam.precoCentavos + valorExtras + valorEmporio + valorCaucao;
+
+      return {
+        tamanho: tam,
+        valorProduto: tam.precoCentavos,
+        valorExtras,
+        valorEmporio,
+        valorCaucao,
+        total
+      };
+    }
+
+    function montarMensagemWhatsApp() {
+      const calc = calcularPedido();
+      const nomeLimpo = state.nome.trim();
+      const obsLimpa = state.obs.trim();
+      const basesTexto = state.basesSelecionadas.length ? state.basesSelecionadas.join(", ") : "Nenhuma";
+      const extrasTexto = state.extrasSelecionados.length ? state.extrasSelecionados.join(", ") : "Nenhum";
+      const poteTexto = state.temPote
+        ? "Tenho pote para troca (R$ 0,00)"
+        : `Sem pote — 1º pedido (+${formatarMoeda(CONFIG.caucaoCentavos)} caução)`;
+
+      const linhas = [
+        "*NOVO PEDIDO — CLUBE DO AÇAÍ*",
+        `Nome: ${nomeLimpo}`,
+        `Tamanho: ${calc.tamanho.label} (${formatarMoeda(calc.valorProduto)})`,
+        `Bases: ${basesTexto}`,
+        `Extras: ${extrasTexto}${calc.valorExtras > 0 ? ` (+${formatarMoeda(calc.valorExtras)})` : ""}`
+      ];
+
+      if (state.emporioSelecionados.length > 0) {
+        linhas.push(`Empório: ${state.emporioSelecionados.join(", ")} (+${formatarMoeda(calc.valorEmporio)})`);
+      }
+
+      linhas.push(
+        `Pote: ${poteTexto}`,
+        `*TOTAL: ${formatarMoeda(calc.total)}*`
+      );
+
+      if (obsLimpa) {
+        linhas.push(`Obs.: ${obsLimpa}`);
+      }
+
+      linhas.push("", "Aguardo confirmação e Pix/saldo.");
+      return linhas.join("\n");
+    }
+
+    const elBannerClosed = document.getElementById("bannerClosed");
+    const elComboSection = document.getElementById("comboSection");
+    const elBtnCombo = document.getElementById("btnCombo");
+    const elComboTitulo = document.getElementById("comboTitulo");
+    const elComboPreco = document.getElementById("comboPreco");
+    const elComboDesc = document.getElementById("comboDesc");
+
+    const elTamanhos = document.getElementById("tamanhosContainer");
+    const elBases = document.getElementById("basesContainer");
+    const elBasesBadge = document.getElementById("basesBadge");
+    const elExtrasPadrao = document.getElementById("extrasPadraoContainer");
+    const elExtrasPremium = document.getElementById("extrasPremiumContainer");
+    const elEmporioSection = document.getElementById("emporioSection");
+    const elEmporio = document.getElementById("emporioContainer");
+    const elBtnTemPote = document.getElementById("btnTemPote");
+    const elBtnSemPote = document.getElementById("btnSemPote");
+    const elNome = document.getElementById("inputNome");
+    const elObs = document.getElementById("inputObs");
+    const elSummary = document.getElementById("summaryContainer");
+    const elFooterTotal = document.getElementById("footerTotal");
+    const elBtnEnviar = document.getElementById("btnEnviar");
+
+    function criarLinhaResumo(label, valor, isTotal = false) {
+      const row = document.createElement("div");
+      row.className = isTotal ? "summary-row total" : "summary-row";
+      const s1 = document.createElement("span");
+      s1.textContent = label;
+      const s2 = document.createElement("span");
+      s2.textContent = valor;
+      row.appendChild(s1);
+      row.appendChild(s2);
+      return row;
+    }
+
+    function renderExtrasGrupo(container, lista) {
+      container.replaceChildren();
+      lista.forEach((extra) => {
+        const selecionado = state.extrasSelecionados.includes(extra.nome);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (selecionado ? " selected" : "");
+        btn.textContent = `${extra.nome} (+${formatarMoeda(extra.precoCentavos)})`;
+        btn.addEventListener("click", () => {
+          if (selecionado) {
+            state.extrasSelecionados = state.extrasSelecionados.filter((e) => e !== extra.nome);
+          } else {
+            state.extrasSelecionados.push(extra.nome);
+          }
+          render();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function render() {
+      elBannerClosed.style.display = CONFIG.lojaAberta ? "none" : "block";
+
+      elComboSection.style.display = CONFIG.mostrarCombo ? "block" : "none";
+      if (CONFIG.mostrarCombo) {
+        elComboTitulo.textContent = CONFIG.comboDestaque.titulo;
+        elComboPreco.textContent = formatarMoeda(calcularComboPreco(CONFIG.comboDestaque));
+        elComboDesc.textContent = CONFIG.comboDestaque.descricao;
+      }
+
+      elTamanhos.replaceChildren();
+      CONFIG.tamanhos.forEach((t) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn" + (state.tamanhoId === t.id ? " selected" : "");
+        btn.textContent = t.label;
+        const small = document.createElement("small");
+        small.textContent = `${t.desc} • ${formatarMoeda(t.precoCentavos)}`;
+        btn.appendChild(small);
+        btn.addEventListener("click", () => {
+          state.tamanhoId = t.id;
+          render();
+        });
+        elTamanhos.appendChild(btn);
+      });
+
+      elBasesBadge.textContent = `${state.basesSelecionadas.length} / ${CONFIG.limiteBasesGratis} grátis`;
+      elBases.replaceChildren();
+      CONFIG.bases.forEach((base) => {
+        const selecionado = state.basesSelecionadas.includes(base);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (selecionado ? " selected" : "");
+        btn.textContent = base;
+        btn.disabled = !selecionado && state.basesSelecionadas.length >= CONFIG.limiteBasesGratis;
+        btn.addEventListener("click", () => {
+          if (selecionado) {
+            state.basesSelecionadas = state.basesSelecionadas.filter((b) => b !== base);
+          } else if (state.basesSelecionadas.length < CONFIG.limiteBasesGratis) {
+            state.basesSelecionadas.push(base);
+          }
+          render();
+        });
+        elBases.appendChild(btn);
+      });
+
+      renderExtrasGrupo(elExtrasPadrao, CONFIG.extrasPadrao);
+      renderExtrasGrupo(elExtrasPremium, CONFIG.extrasPremium);
+
+      elEmporioSection.style.display = CONFIG.mostrarEmporio ? "block" : "none";
+      if (CONFIG.mostrarEmporio) {
+        elEmporio.replaceChildren();
+        CONFIG.emporio.forEach((item) => {
+          const selecionado = state.emporioSelecionados.includes(item.nome);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip" + (selecionado ? " selected" : "");
+          btn.textContent = `${item.nome} (+${formatarMoeda(item.precoCentavos)})`;
+          btn.addEventListener("click", () => {
+            if (selecionado) {
+              state.emporioSelecionados = state.emporioSelecionados.filter((i) => i !== item.nome);
+            } else {
+              state.emporioSelecionados.push(item.nome);
+            }
+            render();
+          });
+          elEmporio.appendChild(btn);
+        });
+      }
+
+      elBtnTemPote.className = "option-btn" + (state.temPote ? " selected" : "");
+      elBtnSemPote.className = "option-btn" + (!state.temPote ? " selected" : "");
+
+      const calc = calcularPedido();
+      const linhasResumo = [
+        criarLinhaResumo(`Açaí ${calc.tamanho.label}`, formatarMoeda(calc.valorProduto)),
+        criarLinhaResumo(
+          `Extras (${state.extrasSelecionados.length})`,
+          calc.valorExtras > 0 ? `+${formatarMoeda(calc.valorExtras)}` : "R$ 0,00"
+        )
+      ];
+
+      if (state.emporioSelecionados.length > 0) {
+        linhasResumo.push(
+          criarLinhaResumo(
+            `Empório (${state.emporioSelecionados.length})`,
+            `+${formatarMoeda(calc.valorEmporio)}`
+          )
+        );
+      }
+
+      linhasResumo.push(
+        criarLinhaResumo(
+          "Caução do pote",
+          calc.valorCaucao > 0 ? `+${formatarMoeda(calc.valorCaucao)}` : "R$ 0,00"
+        ),
+        criarLinhaResumo("Total a pagar", formatarMoeda(calc.total), true)
+      );
+
+      elSummary.replaceChildren(...linhasResumo);
+
+      elFooterTotal.textContent = formatarMoeda(calc.total);
+      elBtnEnviar.disabled = !CONFIG.lojaAberta;
+      elBtnEnviar.textContent = CONFIG.lojaAberta
+        ? "Enviar Pedido no WhatsApp"
+        : "Pedidos pausados";
+    }
+
+    elBtnCombo.addEventListener("click", () => {
+      state.tamanhoId = CONFIG.comboDestaque.tamanhoId;
+      state.basesSelecionadas = [...CONFIG.comboDestaque.bases];
+      state.extrasSelecionados = [...CONFIG.comboDestaque.extras];
+      render();
+      elNome.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    elBtnTemPote.addEventListener("click", () => {
+      state.temPote = true;
+      render();
+    });
+
+    elBtnSemPote.addEventListener("click", () => {
+      state.temPote = false;
+      render();
+    });
+
+    elNome.addEventListener("input", (e) => {
+      state.nome = e.target.value;
+    });
+
+    elObs.addEventListener("input", (e) => {
+      state.obs = e.target.value;
+    });
+
+    elBtnEnviar.addEventListener("click", () => {
+      if (!CONFIG.lojaAberta) return;
+      if (state.nome.trim().length < 2) {
+        alert("Informe seu nome ou apelido para identificarmos seu pote.");
+        elNome.focus();
+        return;
+      }
+      const msg = montarMensagemWhatsApp();
+      const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    render();
+  </script>
+</body>
+</html>
